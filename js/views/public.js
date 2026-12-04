@@ -193,7 +193,7 @@
         ['Học phí tính như thế nào?', 'Mỗi khóa 59.000 ₫: Tiền tiểu học, Lớp 1 + Lớp 2 hoặc Lớp 3 + Lớp 4. Mua một lần, quyền học không hết hạn. Mua thêm khóa nếu nhà có bé ở nhiều lớp.'],
         ['Thanh toán bằng cách nào?', 'Phụ huynh tạo đơn, quét mã VietQR và chuyển khoản đúng nội dung. Quản trị viên đối chiếu sao kê rồi xác nhận trong trang quản trị.'],
         ['Bấm “Tôi đã thanh toán” có được học ngay không?', 'Không. Nút đó chỉ ghi nhận thông báo để quản trị viên kiểm tra. Quyền học được cấp riêng trong bảng quyền truy cập sau khi xác nhận thanh toán.'],
-        ['Dữ liệu của bé được lưu thế nào?', 'Bản demo này lưu dữ liệu ngay trên trình duyệt của bạn. Khi triển khai thật cần máy chủ riêng, phân quyền chặt chẽ, sao lưu định kỳ và tuân thủ quy định bảo vệ dữ liệu trẻ em.']]
+        ['Dữ liệu của bé được lưu thế nào?', 'Dữ liệu học tập của bé được lưu ngay trên trình duyệt của thiết bị bạn sử dụng. Hãy dùng cùng một thiết bị và trình duyệt để giữ tiến độ học của bé; nếu xoá dữ liệu trình duyệt thì tiến độ sẽ bị mất.']]
         .map(f => '<details><summary>' + ui.esc(f[0]) + '</summary><p class="muted" style="margin:10px 0 0">' + f[1] + '</p></details>').join('') +
       '</div></section>' +
 
@@ -216,7 +216,7 @@
       '<div class="card"><div class="card-icon">🧭</div><h3 style="margin-top:0">Cách học</h3><ul class="prose" style="padding-left:18px;margin:0"><li>Chọn lớp, chọn môn.</li><li>Chọn chủ đề theo học kỳ.</li><li>Đọc bài học ngắn gọn.</li><li>Làm bài tập và nhận điểm.</li><li>Chơi trò chơi ôn tập, nhận xu và thành tích.</li></ul></div>' +
       '<div class="card"><div class="card-icon green">🛡️</div><h3 style="margin-top:0">Cam kết an toàn</h3><ul class="prose" style="padding-left:18px;margin:0"><li>Không quảng cáo, không nội dung không phù hợp.</li><li>Chỉ phụ huynh tạo và quản lý hồ sơ bé.</li><li>Mật khẩu được băm an toàn, không lưu văn bản thuần.</li><li>Phân quyền rõ ràng giữa phụ huynh và quản trị viên.</li><li>Không cấp quyền học nếu chưa xác nhận thanh toán.</li></ul></div>' +
       '</div>' +
-      '<div class="alert alert-info"><strong>Về bản miễn phí:</strong> đây là bản demo chạy hoàn toàn trên trình duyệt. Dữ liệu học tập được lưu cục bộ; khi triển khai cho 200–500 học viên thật cần máy chủ, cơ sở dữ liệu và quy trình thanh toán được thiết kế riêng.</div>' +
+      '<div class="alert alert-info"><strong>Lưu ý về dữ liệu:</strong> dữ liệu học tập được lưu trên trình duyệt của thiết bị. Hãy dùng cùng một thiết bị và trình duyệt để theo dõi tiến độ học của bé.</div>' +
       '<p class="muted">Cần hỗ trợ? Gửi email đến <a href="mailto:' + ui.esc(s.supportEmail) + '">' + ui.esc(s.supportEmail) + '</a>.</p>' +
       '</div></div>';
   }
@@ -294,7 +294,7 @@
       '<h2>1. Dữ liệu chúng tôi thu thập</h2><p>Với tài khoản phụ huynh: họ tên, số điện thoại, email (nếu cung cấp), mật khẩu đã băm, lịch sử đăng nhập và đơn hàng. Với hồ sơ bé: tên hiển thị, lớp, ảnh đại diện dạng biểu tượng và kết quả học tập. Chúng tôi không yêu cầu ngày sinh, địa chỉ nhà hay ảnh thật của trẻ.</p>' +
       '<h2>2. Mục đích sử dụng</h2><p>Dữ liệu chỉ dùng để vận hành tài khoản, cấp quyền học, lưu tiến độ, hiển thị kết quả cho phụ huynh và hỗ trợ kỹ thuật. Không bán, không chia sẻ dữ liệu cho bên thứ ba vì mục đích quảng cáo.</p>' +
       '<h2>3. Đồng ý của phụ huynh</h2><p>Khi tạo tài khoản và hồ sơ bé, phụ huynh xác nhận là người giám hộ hợp pháp và đồng ý cho việc xử lý dữ liệu tối thiểu nêu trên. Phụ huynh có thể xóa hồ sơ bé bất kỳ lúc nào; dữ liệu tiến độ và điểm trò chơi của bé sẽ bị xóa theo.</p>' +
-      '<h2>4. Lưu trữ và bảo mật</h2><p>Mật khẩu được băm bằng PBKDF2-SHA256 với muối ngẫu nhiên riêng cho từng tài khoản, không lưu dạng văn bản thuần. Phiên đăng nhập có thời hạn. Các thao tác quản trị quan trọng được ghi nhật ký. Bản demo lưu dữ liệu trong trình duyệt của bạn; bản triển khai thật phải dùng máy chủ bảo mật, phân quyền và sao lưu định kỳ.</p>' +
+      '<h2>4. Lưu trữ và bảo mật</h2><p>Mật khẩu được băm bằng PBKDF2-SHA256 với muối ngẫu nhiên riêng cho từng tài khoản, không lưu dạng văn bản thuần. Phiên đăng nhập có thời hạn. Các thao tác quản trị quan trọng được ghi nhật ký. Dữ liệu học tập được lưu trên trình duyệt của thiết bị bạn sử dụng.</p>' +
       '<h2>5. Quyền của phụ huynh</h2><p>Phụ huynh được xem, sửa, xóa hồ sơ bé; đổi mật khẩu; yêu cầu hỗ trợ về dữ liệu. Trẻ không có tài khoản đăng nhập độc lập và không thể truy cập khu vực quản trị.</p>' +
       '<h2>6. Trẻ em và pháp luật Việt Nam</h2><p>Chúng tôi hạn chế tối đa dữ liệu cá nhân của trẻ và chỉ xử lý khi có đồng ý của phụ huynh. Trước khi triển khai chính thức, đơn vị vận hành cần rà soát nghĩa vụ theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân và các quy định liên quan đến trẻ em.</p>' +
       '<h2>7. Liên hệ</h2><p>Yêu cầu liên quan đến dữ liệu cá nhân, vui lòng gửi email đến địa chỉ hỗ trợ trong phần chân trang.</p>' +

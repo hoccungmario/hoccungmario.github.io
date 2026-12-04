@@ -1,4 +1,4 @@
-/* Lớp lưu trữ dữ liệu của bản demo miễn phí (localStorage) */
+/* Lớp lưu trữ dữ liệu cục bộ (localStorage) */
 (function () {
   'use strict';
   const HCM = window.HCM;
@@ -94,13 +94,12 @@
 
   async function seed() {
     const db = buildBase();
-    const adminPass = await HCM.security.hashPassword(cfg.demo.adminPassword);
-    const parentPass = await HCM.security.hashPassword(cfg.demo.parentPassword);
+    const adminPass = await HCM.security.hashPassword(cfg.adminAccount.adminPassword);
     const now = nowIso();
 
     const admin = {
-      id: 'usr_admin_demo',
-      email: cfg.demo.adminEmail,
+      id: 'usr_admin',
+      email: cfg.adminAccount.adminEmail,
       name: 'Quản trị viên Mario',
       phone: '0900000000',
       role: 'ADMIN',
@@ -113,121 +112,10 @@
       createdAt: now,
       lastLoginAt: null
     };
-    const parent = {
-      id: 'usr_parent_demo',
-      email: cfg.demo.parentEmail,
-      name: 'Phụ huynh Demo',
-      phone: '0912345678',
-      role: 'PARENT',
-      status: 'active',
-      password: parentPass,
-      contactVerified: true,
-      termsAcceptedAt: now,
-      privacyAcceptedAt: now,
-      parentalConsentAt: now,
-      createdAt: now,
-      lastLoginAt: null
-    };
-    db.users.push(admin, parent);
-
-    const defaultAvatar = id => ({ rabbit: '🐰', fox: '🦊' }[id] || '🐰');
-    db.student_profiles.push(
-      {
-        id: 'prf_na_demo', parentId: parent.id, name: 'Bé Na', grade: 1,
-        avatarId: 'rabbit', avatar: defaultAvatar('rabbit'),
-        coins: 40, coinsEarned: 40, unlockedAvatars: ['rabbit', 'fox'],
-        missions: { date: HCM.util.todayKey(), lessons: 0, games: 0, coins: 0, claimed: [] },
-        createdAt: now
-      },
-      {
-        id: 'prf_bin_demo', parentId: parent.id, name: 'Bé Bin', grade: 3,
-        avatarId: 'fox', avatar: defaultAvatar('fox'),
-        coins: 25, coinsEarned: 25, unlockedAvatars: ['rabbit', 'fox'],
-        missions: { date: HCM.util.todayKey(), lessons: 0, games: 0, coins: 0, claimed: [] },
-        createdAt: now
-      }
-    );
-
-    const course12 = db.courses.find(c => c.id === 'g12');
-    const course34 = db.courses.find(c => c.id === 'g34');
-    [
-      { course: course12, code: 'HCM-DEMO-0001', suffix: '01' },
-      { course: course34, code: 'HCM-DEMO-0002', suffix: '02' }
-    ].forEach(item => {
-      const orderId = 'ord_demo_' + item.suffix;
-      db.orders.push({
-        id: orderId,
-        code: item.code,
-        userId: parent.id,
-        courseId: item.course.id,
-        amount: item.course.price,
-        status: 'PAID',
-        note: 'Đơn mẫu đã xác nhận',
-        claimedPaidAt: now,
-        claimCount: 1,
-        paidAt: now,
-        confirmedBy: admin.id,
-        enrollmentId: 'enr_demo_' + item.suffix,
-        createdAt: now,
-        updatedAt: now
-      });
-      db.payments.push({
-        id: 'pay_demo_' + item.suffix,
-        orderId,
-        amount: item.course.price,
-        method: 'VIETQR',
-        bankRef: 'DEMO-' + item.suffix,
-        note: 'Xác nhận thanh toán mẫu',
-        confirmedBy: admin.id,
-        createdAt: now
-      });
-      db.enrollments.push({
-        id: 'enr_demo_' + item.suffix,
-        userId: parent.id,
-        courseId: item.course.id,
-        orderId,
-        grantedAt: now,
-        expiresAt: null,
-        status: 'active'
-      });
-    });
-
-    const lessons = db.lessons;
-    const lesson1 = lessons.find(l => l.id === 'g1-toan-hk1-t1-l1');
-    const lesson2 = lessons.find(l => l.id === 'g1-toan-hk1-t1-l2');
-    const lesson3 = lessons.find(l => l.id === 'g3-tiengviet-hk1-t1-l1');
-    [
-      { profileId: 'prf_na_demo', lesson: lesson1, score: 3, max: 4 },
-      { profileId: 'prf_na_demo', lesson: lesson2, score: 4, max: 4 },
-      { profileId: 'prf_bin_demo', lesson: lesson3, score: 3, max: 4 }
-    ].forEach((p, i) => {
-      if (!p.lesson) return;
-      db.learning_progress.push({
-        id: 'prg_demo_' + i,
-        profileId: p.profileId,
-        lessonId: p.lesson.id,
-        attempts: 1,
-        bestScore: p.score,
-        maxScore: p.max,
-        bestPercent: Math.round((p.score / p.max) * 100),
-        lastScore: p.score,
-        lastMax: p.max,
-        completedAt: now,
-        updatedAt: now,
-        history: [{ score: p.score, max: p.max, at: now }]
-      });
-    });
-
-    db.game_scores.push(
-      { id: 'gs_demo_1', profileId: 'prf_na_demo', gameId: 'whack', score: 18, level: 'normal', createdAt: now },
-      { id: 'gs_demo_2', profileId: 'prf_na_demo', gameId: 'memory', score: 120, level: 'easy', createdAt: now },
-      { id: 'gs_demo_3', profileId: 'prf_bin_demo', gameId: 'snake', score: 70, level: 'normal', createdAt: now }
-    );
+    db.users.push(admin);
 
     db.audit_logs.push(
-      { id: 'aud_demo_1', actorId: admin.id, actorEmail: admin.email, action: 'SEED_DATA', detail: 'Khởi tạo dữ liệu mẫu', createdAt: now },
-      { id: 'aud_demo_2', actorId: admin.id, actorEmail: admin.email, action: 'PAYMENT_CONFIRM', detail: 'Xác nhận đơn ' + 'HCM-DEMO-0001' + ' – cấp quyền khóa Lớp 1 + Lớp 2', createdAt: now },
-      { id: 'aud_demo_3', actorId: admin.id, actorEmail: admin.email, action: 'PAYMENT_CONFIRM', detail: 'Xác nhận đơn ' + 'HCM-DEMO-0002' + ' – cấp quyền khóa Lớp 3 + Lớp 4', createdAt: now }
+      { id: HCM.util.uid('aud'), actorId: admin.id, actorEmail: admin.email, action: 'SEED_DATA', detail: 'Khởi tạo hệ thống', createdAt: now }
     );
 
     return db;
@@ -347,14 +235,31 @@
       if (!state.password_reset_requests) state.password_reset_requests = [];
       if (!state.throttle) state.throttle = {};
       if (!state.games || !state.games.length) state.games = clone(cfg.games);
-      // Bổ sung tài khoản admin demo nếu dữ liệu cũ thiếu
+      // Bổ sung tài khoản admin nếu dữ liệu cũ thiếu
       if (!state.users.some(u => u.role === 'ADMIN')) {
-        const pass = await HCM.security.hashPassword(cfg.demo.adminPassword);
+        const pass = await HCM.security.hashPassword(cfg.adminAccount.adminPassword);
         state.users.push({
-          id: 'usr_admin_demo', email: cfg.demo.adminEmail, name: 'Quản trị viên Mario',
+          id: 'usr_admin', email: cfg.adminAccount.adminEmail, name: 'Quản trị viên Mario',
           phone: '0900000000', role: 'ADMIN', status: 'active', password: pass,
           contactVerified: true, createdAt: nowIso(), lastLoginAt: null
         });
+        save();
+      }
+      if (!state.meta.demoCleanupDone) {
+        const demoParent = state.users.find(u => u.id === 'usr_parent_demo');
+        if (demoParent) {
+          const profileIds = state.student_profiles.filter(p => p.parentId === demoParent.id).map(p => p.id);
+          const orderIds = state.orders.filter(o => o.userId === demoParent.id).map(o => o.id);
+          state.users = state.users.filter(u => u.id !== demoParent.id);
+          state.student_profiles = state.student_profiles.filter(p => p.parentId !== demoParent.id);
+          state.orders = state.orders.filter(o => o.userId !== demoParent.id);
+          state.payments = state.payments.filter(p => orderIds.indexOf(p.orderId) < 0);
+          state.enrollments = state.enrollments.filter(e => e.userId !== demoParent.id);
+          state.learning_progress = state.learning_progress.filter(p => profileIds.indexOf(p.profileId) < 0);
+          state.game_scores = state.game_scores.filter(g => profileIds.indexOf(g.profileId) < 0);
+        }
+        state.audit_logs = (state.audit_logs || []).filter(a => String(a.id).indexOf('aud_demo_') !== 0);
+        state.meta.demoCleanupDone = true;
         save();
       }
       mergeCourses(state);

@@ -590,7 +590,7 @@
       '</form>';
 
     const backupPanel =
-      '<div class="panel"><div class="panel-head"><h2>Sao lưu & phục hồi</h2><p>Dữ liệu demo lưu trong trình duyệt này.</p></div>' +
+      '<div class="panel"><div class="panel-head"><h2>Sao lưu & phục hồi</h2><p>Dữ liệu lưu trong trình duyệt này.</p></div>' +
       '<p class="row-sub" style="margin-top:0">' + (backup
         ? 'Bản sao lưu tự động gần nhất: <b>' + ui.date(backup.at, true) + '</b> (ngày ' + ui.esc(backup.day) + ', ' + backup.users + ' tài khoản).'
         : 'Chưa có bản sao lưu tự động trong trình duyệt này.') + '</p>' +

@@ -78,7 +78,7 @@
       '<div><div class="footer-brand"><span class="brand-logo" style="width:38px;height:38px"><img src="assets/img/icon-logo.png" alt="" width="38" height="38"></span>' +
       '<span class="brand-name">' + ui.esc(cfg.brand) + '</span></div>' +
       '<p>' + ui.esc(cfg.tagline) + '</p>' +
-      '<div class="footer-note">Bản demo miễn phí: dữ liệu chỉ lưu trong trình duyệt này. Khi vận hành chính thức cho 200–500 học viên cần máy chủ, cơ sở dữ liệu và cổng thanh toán thật.</div></div>' +
+      '<div class="footer-note">Dữ liệu học tập được lưu ngay trên trình duyệt của thiết bị này.</div></div>' +
       '<div><h4>Học tập</h4><a href="#/khoa-hoc">Khóa Lớp 1 &amp; 2</a><a href="#/khoa-hoc">Khóa Lớp 3 &amp; 4</a>' +
       '<a href="#/khoa-hoc">Toán</a><a href="#/khoa-hoc">Tiếng Việt</a><a href="#/dang-nhap">Trò chơi ôn tập</a></div>' +
       '<div><h4>Dành cho phụ huynh</h4><a href="#/bang-gia">Bảng giá</a><a href="#/thanh-toan">Thanh toán VietQR</a>' +
@@ -88,8 +88,7 @@
       '<figure style="margin:10px 0 0;max-width:150px"><img src="assets/img/zalo-qr.jpg" alt="Mã QR Zalo liên hệ Học cùng Mario" width="150" height="150" style="display:block;width:150px;height:150px;background:#fff;padding:6px;border-radius:10px;box-sizing:border-box"><figcaption class="tiny" style="margin-top:5px">Quét mã QR để liên hệ Zalo</figcaption></figure>' +
       '<a href="#/quyen-rieng-tu">Quyền riêng tư &amp; dữ liệu trẻ em</a>' +
       '<a href="#/gioi-thieu">Về Học cùng Mario</a></div>' +
-      '</div><div class="footer-bottom"><span>© ' + year + ' ' + ui.esc(cfg.brand) + ' • Bản demo giáo dục.</span>' +
-      '<span>Không dùng thông tin ngân hàng thật khi chạy bản demo.</span></div></div>';
+      '</div><div class="footer-bottom"><span>© ' + year + ' ' + ui.esc(cfg.brand) + '.</span></div></div>';
   }
 
   function bnavItem(href, icon, label, active) {

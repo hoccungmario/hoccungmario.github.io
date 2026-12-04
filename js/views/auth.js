@@ -49,20 +49,13 @@
       '<p class="muted" style="margin-bottom:18px">Tiếp tục hành trình học tập của bé.</p>' +
       errorBox('login-error') +
       '<form id="login-form" novalidate>' +
-      ui.field('Email hoặc số điện thoại', 'email', { type: 'text', required: true, placeholder: 'phuhuynh@demo.vn hoặc 0912345678', autocomplete: 'username' }) +
+      ui.field('Email hoặc số điện thoại', 'email', { type: 'text', required: true, placeholder: 'email@cua-ban.vn hoặc 0912345678', autocomplete: 'username' }) +
       ui.field('Mật khẩu', 'password', { type: 'password', required: true, placeholder: 'Nhập mật khẩu', autocomplete: 'current-password' }) +
       '<div class="flex justify-between items-center" style="margin:2px 0 14px"><label class="checkline" style="margin:0"><input type="checkbox" data-toggle-pw> Hiện mật khẩu</label>' +
       '<a href="#/quen-mat-khau" style="font-size:.84rem;font-weight:800">Quên mật khẩu?</a></div>' +
       '<button class="btn btn-primary btn-block btn-lg" type="submit">Đăng nhập</button>' +
       '</form>' +
       '<p class="form-note" style="margin-top:14px">Chưa có tài khoản? <a href="#/dang-ky"><b>Đăng ký miễn phí</b></a></p>' +
-      '<div class="demo-box">' +
-      '<div style="font-weight:800;margin-bottom:6px">Tài khoản dùng thử</div>' +
-      '<div class="flex flex-wrap gap1"><button type="button" class="btn btn-xs btn-soft" data-demo="parent">Phụ huynh demo</button>' +
-      '<button type="button" class="btn btn-xs btn-soft" data-demo="admin">Quản trị demo</button></div>' +
-      '<p class="tiny muted" style="margin:8px 0 0">Phụ huynh: ' + ui.esc(HCM.config.demo.parentEmail) + ' / ' + ui.esc(HCM.config.demo.parentPassword) +
-      '<br>Quản trị: ' + ui.esc(HCM.config.demo.adminEmail) + ' / ' + ui.esc(HCM.config.demo.adminPassword) + '</p>' +
-      '</div>' +
       '</div>' +
       '<aside class="auth-side">' +
       '<h2 style="color:#fff">Học vui mỗi ngày cùng bé</h2>' +
@@ -71,7 +64,7 @@
       '<div><b style="color:#fff">' + HCM.db.get().lessons.length + '</b>Bài học</div>' +
       '<div><b style="color:#fff">' + HCM.db.get().topics.length + '</b>Chủ đề</div>' +
       '<div><b style="color:#fff">9</b>Trò chơi</div></div>' +
-      '<div class="alert alert-info" style="margin-top:20px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">Bản demo miễn phí chạy trên trình duyệt, không gửi dữ liệu lên máy chủ.</div>' +
+      '<div class="alert alert-info" style="margin-top:20px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff">Dữ liệu học tập được lưu ngay trên trình duyệt của thiết bị này, không gửi lên máy chủ.</div>' +
       '</aside></div></div></div>';
   }
 
@@ -79,13 +72,6 @@
     if (root.querySelector('#login-form') == null) return;
     const form = root.querySelector('#login-form');
     const err = root.querySelector('#login-error');
-    root.querySelectorAll('[data-demo]').forEach(btn => btn.addEventListener('click', () => {
-      const isAdmin = btn.dataset.demo === 'admin';
-      form.email.value = isAdmin ? HCM.config.demo.adminEmail : HCM.config.demo.parentEmail;
-      form.password.value = isAdmin ? HCM.config.demo.adminPassword : HCM.config.demo.parentPassword;
-      ui.fieldError(form.email, ''); ui.fieldError(form.password, '');
-      err.classList.add('hidden');
-    }));
     const pwToggle = root.querySelector('[data-toggle-pw]');
     if (pwToggle) pwToggle.addEventListener('change', () => { form.password.type = pwToggle.checked ? 'text' : 'password'; });
     form.addEventListener('submit', async e => {
@@ -214,7 +200,7 @@
       '<button class="btn btn-primary btn-block" type="submit">Gửi yêu cầu</button>' +
       '</form>' +
       '<p class="form-note" style="margin-top:14px">Nhớ ra mật khẩu? <a href="#/dang-nhap"><b>Đăng nhập</b></a></p>' +
-      '<div class="demo-box">Bản demo: yêu cầu được lưu lại để quản trị viên xem trong trang quản trị. Hệ thống không tiết lộ thông tin liên hệ có tồn tại hay không.</div>' +
+      '<div class="alert alert-info" style="margin-top:14px">Yêu cầu được lưu lại để quản trị viên xem trong trang quản trị. Hệ thống không tiết lộ thông tin liên hệ có tồn tại hay không.</div>' +
       '</div>' +
       '<aside class="auth-side"><h2 style="color:#fff">Hỗ trợ nhanh</h2>' +
       '<p style="color:rgba(255,255,255,.9)">Quản trị viên sẽ đối chiếu thông tin và đặt lại mật khẩu cho bạn. Sau khi nhận mật khẩu mới, hãy đăng nhập và đổi lại ngay.</p>' +

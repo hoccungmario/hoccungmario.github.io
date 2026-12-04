@@ -18,11 +18,9 @@
     passwordIterations: 150000,
     maxAuditLogs: 1200,
     otpTtlMinutes: 10,
-    demo: {
+    adminAccount: {
       adminEmail: 'admin@hocungmario.vn',
-      adminPassword: 'Mario@2026',
-      parentEmail: 'phuhuynh@demo.vn',
-      parentPassword: 'Demo@1234'
+      adminPassword: 'Mario@2026'
     },
     defaultSettings: {
       bankId: '970415',

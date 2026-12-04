@@ -356,9 +356,6 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 .auth-card h1{font-size:1.75rem;margin-bottom:4px}
 .auth-card .sub{color:var(--muted);font-size:.93rem;margin-bottom:20px}
 .auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin-top:14px}
-.demo-box{background:linear-gradient(140deg,#fff9e3,#fff3cf);border:2px dashed #f0ce66;border-radius:14px;padding:13px 15px;font-size:.82rem;color:#6c4b00;margin-top:18px;line-height:1.55}
-.demo-box b{color:#4d3500}
-.demo-box code{background:#fff;padding:1px 6px;border-radius:6px;border:1px solid #efd58a;font-size:.8rem}
 .otp-banner{background:#e9f8ef;border:2px dashed #85d6a9;border-radius:14px;padding:13px 16px;margin-bottom:16px;font-size:.9rem;color:#145c34}
 .otp-banner b{font-size:1.35rem;letter-spacing:.3em;color:#0c4a28}
 .otp-input{letter-spacing:.5em;font-size:1.3rem;text-align:center;font-weight:800}
