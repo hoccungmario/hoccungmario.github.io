@@ -144,7 +144,7 @@
       (paid ? 'Đã kích hoạt • Không hết hạn' : 'Chỉ sau khi quản trị viên bấm Duyệt') + '</p></div></div>' +
       '</div></div>' +
       '</div></div>' +
-      '<p class="form-note" style="margin-top:14px">Cần hỗ trợ? <a href="mailto:' + ui.esc(s.supportEmail) + '">' + ui.esc(s.supportEmail) + '</a> • ' + ui.esc(s.supportPhone) + '</p>' +
+      '<p class="form-note" style="margin-top:14px">Cần hỗ trợ? <a href="mailto:' + ui.esc(s.supportEmail) + '">' + ui.esc(s.supportEmail) + '</a></p>' +
       '</div></div>';
   }
 

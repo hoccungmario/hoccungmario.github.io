@@ -83,7 +83,7 @@
       '<a href="#/khoa-hoc">Toán</a><a href="#/khoa-hoc">Tiếng Việt</a><a href="#/dang-nhap">Trò chơi ôn tập</a></div>' +
       '<div><h4>Dành cho phụ huynh</h4><a href="#/bang-gia">Bảng giá</a><a href="#/thanh-toan">Thanh toán VietQR</a>' +
       '<a href="#/dang-ky">Tạo tài khoản</a><a href="#/quen-mat-khau">Quên mật khẩu</a><a href="#/dieu-khoan">Điều khoản</a></div>' +
-      '<div><h4>Hỗ trợ</h4><p style="margin:0 0 4px">' + ui.esc(s.supportEmail) + '<br>' + ui.esc(s.supportPhone) + '</p>' +
+      '<div><h4>Hỗ trợ</h4><p style="margin:0 0 4px">' + ui.esc(s.supportEmail) + '</p>' +
       '<a href="mailto:' + ui.esc(s.supportEmail) + '">Gửi email hỗ trợ</a>' +
       '<figure style="margin:10px 0 0;max-width:150px"><img src="assets/img/zalo-qr.jpg" alt="Mã QR Zalo liên hệ Học cùng Mario" width="150" height="150" style="display:block;width:150px;height:150px;background:#fff;padding:6px;border-radius:10px;box-sizing:border-box"><figcaption class="tiny" style="margin-top:5px">Quét mã QR để liên hệ Zalo</figcaption></figure>' +
       '<a href="#/quyen-rieng-tu">Quyền riêng tư &amp; dữ liệu trẻ em</a>' +

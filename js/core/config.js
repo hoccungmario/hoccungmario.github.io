@@ -20,7 +20,7 @@
     otpTtlMinutes: 10,
     adminAccount: {
       adminEmail: 'admin@hocungmario.vn',
-      adminPassword: 'Mario@2026'
+      adminPassword: 'nk4S33cTRfdBatev'
     },
     defaultSettings: {
       bankId: '970415',
@@ -29,7 +29,7 @@
       accountName: 'HOC CUNG MARIO',
       qrImage: 'assets/img/vietqr-vietinbank.jpg',
       supportEmail: 'hotro@hocungmario.vn',
-      supportPhone: '0900 000 000',
+      supportPhone: '',
       demoBank: false
     },
     subjects: [
